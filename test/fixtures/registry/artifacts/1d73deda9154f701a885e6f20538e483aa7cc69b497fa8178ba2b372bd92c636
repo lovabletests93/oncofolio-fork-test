@@ -1,0 +1,16 @@
+group,unit,contrast
+Reference,1,0.0300
+Reference,2,0.1200
+Reference,3,0.2100
+Reference,4,0.3000
+Reference,5,0.3900
+Median split,1,-0.0800
+Median split,2,0.0300
+Median split,3,0.1400
+Median split,4,0.2500
+Median split,5,0.3600
+Tertiles,1,-0.1700
+Tertiles,2,-0.0400
+Tertiles,3,0.0900
+Tertiles,4,0.2200
+Tertiles,5,0.3500

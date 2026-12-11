@@ -1,0 +1,16 @@
+group,unit,contrast
+Pooled,1,0.1700
+Pooled,2,0.2700
+Pooled,3,0.3700
+Pooled,4,0.4700
+Pooled,5,0.5700
+Batch A,1,-0.2200
+Batch A,2,-0.0900
+Batch A,3,0.0400
+Batch A,4,0.1700
+Batch A,5,0.3000
+Batch B,1,-0.3300
+Batch B,2,-0.1800
+Batch B,3,-0.0300
+Batch B,4,0.1200
+Batch B,5,0.2700

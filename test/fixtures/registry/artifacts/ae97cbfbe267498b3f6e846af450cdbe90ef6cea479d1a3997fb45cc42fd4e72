@@ -1,0 +1,16 @@
+group,unit,contrast
+Unadjusted,1,0.3800
+Unadjusted,2,0.4800
+Unadjusted,3,0.5800
+Unadjusted,4,0.6800
+Unadjusted,5,0.7800
+Matched,1,0.0300
+Matched,2,0.1200
+Matched,3,0.2100
+Matched,4,0.3000
+Matched,5,0.3900
+Restricted,1,-0.1300
+Restricted,2,-0.0100
+Restricted,3,0.1100
+Restricted,4,0.2300
+Restricted,5,0.3500

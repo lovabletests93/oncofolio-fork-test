@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "cdx-010-site-labels",
+  "version": 1,
+  "createdAt": "2026-12-02T10:00:00Z",
+  "title": "A breast-slide audit traces duplicate tile labels to one specimen",
+  "claim": "A fictional slide export shows how stable specimen keys can reveal duplicates across scanner folders.",
+  "relevance": "The example documents evidence, study identity and analysis choices in an oncology registry.",
+  "context": "Synthetic imaging evidence from Breast slide scanner benchmark.",
+  "cancer": "Breast cancer",
+  "modality": "Imaging",
+  "type": "Dataset audit",
+  "origin": "Exploratory",
+  "state": "Published",
+  "synthetic": true,
+  "computed": false,
+  "predictionClaim": false,
+  "sources": [
+    {
+      "id": "patch-archive",
+      "repository": "Patch Archive",
+      "title": "Breast slide scanner benchmark",
+      "accession": "SYN-PA-12",
+      "version": "1.0",
+      "retrievedAt": "2026-12-01T10:00:00Z",
+      "studyId": "SYN-SLIDE",
+      "relationship": "original",
+      "access": "synthetic",
+      "reuse": "Example data generated for CancerDex. The included fixture files may be reused.",
+      "assay": "Digital histopathology",
+      "provenance": "Artificial values and identifiers created for the demonstration. No patient or laboratory data.",
+      "filesOrQuery": "Use the input CSV identified by SHA-256 on the finding record. Files contain artificial analysis units only.",
+      "overlapNotes": "Participant overlap is unknown unless records declare the same underlying study ID."
+    }
+  ],
+  "contributors": [
+    {
+      "id": "mateo-lin",
+      "name": "Mateo Lin",
+      "kind": "human",
+      "roles": [
+        "Analysis",
+        "Evidence curation"
+      ],
+      "conflicts": "Fictional contributor in the example registry."
+    }
+  ],
+  "methods": {
+    "summary": "Inspect the fixture note and its source declaration. Record the scope of any checks for a follow-up.",
+    "selection": "The artificial example was selected to illustrate the registry workflow. Each group and contrast is labeled in the retained input."
+  },
+  "evidence": "The evidence note traces two repeated labels to an artificial specimen. A scanner folder alone is an unreliable unit identifier.",
+  "uncertainty": "The dataset and result are illustrative. No biological or clinical inference is supported by this fixture.",
+  "priorWork": "The registry fixture does not establish a novelty claim. A scientific contribution would cite the relevant primary studies and systematic related-work searches here.",
+  "assertions": [
+    {
+      "id": "main-claim",
+      "statement": "A fictional slide export shows how stable specimen keys can reveal duplicates across scanner folders."
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "cdx-010-site-labels-notes.txt",
+      "role": "source",
+      "sha256": "1c3fc6c06bf5663e4d319edef37c0a6432cc62b9e89e100af737e214ebd1c680",
+      "mediaType": "text/plain",
+      "sharing": "public",
+      "description": "Illustrative evidence and interpretation notes."
+    }
+  ],
+  "targets": [],
+  "relationships": [],
+  "replicationRequested": false,
+  "figure": {
+    "style": "network",
+    "title": "Specimen crosswalk",
+    "caption": "Schematic view of the synthetic evidence record."
+  }
+}

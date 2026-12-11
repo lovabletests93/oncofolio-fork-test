@@ -1,0 +1,4 @@
+group,estimate,lower_95,upper_95
+Tumor border,0.46,0.303,0.617
+Peritumoral,0.24,0.103,0.377
+Distal stroma,0.08,-0.028,0.188

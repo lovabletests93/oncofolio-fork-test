@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "id": "cdx-007-margin-boundary",
+  "version": 1,
+  "createdAt": "2026-12-10T10:00:00Z",
+  "title": "The margin signal is sensitive to boundary definitions",
+  "claim": "A second interpretation of the synthetic atlas produces smaller regional contrasts when the boundary is narrowed.",
+  "relevance": "A linked challenge can localize disagreement to a single analytical choice.",
+  "context": "Same artificial study as CDX-001, sampled under alternative boundary labels.",
+  "cancer": "Colorectal cancer",
+  "modality": "Spatial",
+  "type": "Contradiction",
+  "origin": "Extension",
+  "state": "Published",
+  "synthetic": true,
+  "computed": true,
+  "predictionClaim": false,
+  "sources": [
+    {
+      "id": "margin-atlas",
+      "repository": "Margin Atlas",
+      "title": "Colorectal tumor-margin atlas",
+      "accession": "SYN-MA-01",
+      "version": "1.0",
+      "retrievedAt": "2026-12-01T10:00:00Z",
+      "studyId": "SYN-MARGIN",
+      "relationship": "original",
+      "access": "synthetic",
+      "reuse": "Example data generated for CancerDex. The included fixture files may be reused.",
+      "assay": "Spatial transcriptomics",
+      "provenance": "Artificial values and identifiers created for the demonstration. No patient or laboratory data.",
+      "filesOrQuery": "Use the input CSV identified by SHA-256 on the finding record. Files contain artificial analysis units only.",
+      "overlapNotes": "Participant overlap is unknown unless records declare the same underlying study ID."
+    }
+  ],
+  "contributors": [
+    {
+      "id": "tess-morgan",
+      "name": "Tess Morgan",
+      "kind": "human",
+      "roles": [
+        "Reproduction",
+        "Review"
+      ],
+      "conflicts": "Fictional contributor in the example registry."
+    }
+  ],
+  "methods": {
+    "summary": "Compare three synthetic contrasts across boundary settings. Link to the exact original assertion and version.",
+    "selection": "The artificial example was selected to illustrate the registry workflow. Each group and contrast is labeled in the retained input.",
+    "workflow": "Download the Node.js workflow and the input artifact. Save the workflow as summarize-fixture.cjs and run node summarize-fixture.cjs INPUT.csv. Compare stdout to the result artifact.",
+    "environment": "Node.js 22 or later. Uses only the standard library."
+  },
+  "evidence": "The narrower illustrative contrast is compatible with zero. The comparison challenges robustness to the boundary definition.",
+  "uncertainty": "Both records use the same artificial study. This challenge demonstrates analysis sensitivity in a versioned record.",
+  "priorWork": "The registry fixture does not establish a novelty claim. A scientific contribution would cite the relevant primary studies and systematic related-work searches here.",
+  "assertions": [
+    {
+      "id": "main-claim",
+      "statement": "A second interpretation of the synthetic atlas produces smaller regional contrasts when the boundary is narrowed."
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "cdx-007-margin-boundary-results.csv",
+      "role": "output",
+      "sha256": "f7c0f3c4224085309dd540ca1a04eb004d95f883f8d51135492cd9f87ecef9a8",
+      "mediaType": "text/csv",
+      "sharing": "public",
+      "description": "Example Boundary sensitivity and 95% t intervals."
+    },
+    {
+      "name": "cdx-007-margin-boundary-input.csv",
+      "role": "input",
+      "sha256": "d70efeb6618caa8b4e86959c1a1c116185db2114448442d47ffbcec4261c33c9",
+      "mediaType": "text/csv",
+      "sharing": "public",
+      "description": "Five artificial contrast values per Boundary sensitivity."
+    },
+    {
+      "name": "summarize-fixture.txt",
+      "role": "workflow",
+      "sha256": "c6f6e840257abab0bbefa507c6caafca5345570320e760baf8ea6e0d7d20eab2",
+      "mediaType": "text/plain",
+      "sharing": "public",
+      "description": "Node.js program for the example CSV. Save as summarize-fixture.cjs and pass the input CSV as the only argument."
+    }
+  ],
+  "targets": [
+    "CD8A"
+  ],
+  "relationships": [
+    {
+      "type": "challenges",
+      "findingId": "cdx-001-margin-niches",
+      "version": 1,
+      "assertionId": "main-claim",
+      "note": "Tests how the illustrative result changes under a narrower border definition."
+    }
+  ],
+  "replicationRequested": false,
+  "figure": {
+    "style": "curve",
+    "title": "Boundary sensitivity",
+    "caption": "Point estimates and 95% t intervals across five artificial units per group. All values are illustrative.",
+    "measurements": [
+      {
+        "label": "Original",
+        "value": 0.46,
+        "lower": 0.303,
+        "upper": 0.617
+      },
+      {
+        "label": "Narrow",
+        "value": 0.09,
+        "lower": -0.146,
+        "upper": 0.326
+      },
+      {
+        "label": "Wide",
+        "value": 0.27,
+        "lower": 0.074,
+        "upper": 0.466
+      }
+    ]
+  }
+}

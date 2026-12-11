@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "lung-v1-review",
+  "findingId": "cdx-002-lung-expression",
+  "version": 1,
+  "assertionId": "main-claim",
+  "dimension": "Methodological review",
+  "state": "Mixed",
+  "assessor": {
+    "id": "tess-morgan",
+    "name": "Tess Morgan",
+    "kind": "human",
+    "roles": [
+      "Reviewer"
+    ],
+    "conflicts": "Fictional contributor in the example registry."
+  },
+  "assessedAt": "2026-12-09T16:00:00Z",
+  "basis": "The provided toy values exhibit the expected attenuation. Sensitivity to the strata definition remains untested.",
+  "scope": "Illustrative reviewer event for the named assertion and record version.",
+  "evidenceHashes": [
+    "ff2398d16d7c4a941db6abf4127d32fc083e2ceda393ad6fdfa357b55b162f19"
+  ],
+  "independence": [
+    "analyst"
+  ],
+  "validator": "Synthetic review fixture v1",
+  "synthetic": true
+}

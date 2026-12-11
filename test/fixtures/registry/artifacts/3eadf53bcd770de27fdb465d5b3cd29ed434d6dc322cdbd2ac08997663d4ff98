@@ -1,0 +1,4 @@
+group,estimate,lower_95,upper_95
+Reference,0.21,0.033,0.387
+Median split,0.14,-0.076,0.356
+Tertiles,0.09,-0.165,0.345

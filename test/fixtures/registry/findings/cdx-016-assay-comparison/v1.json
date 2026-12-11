@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "cdx-016-assay-comparison",
+  "version": 1,
+  "createdAt": "2026-12-02T10:00:00Z",
+  "title": "A toy abundance ranking changes with the handling of missing features",
+  "claim": "The illustrative renal proteomics contrast depends on how absent peaks enter a summary.",
+  "relevance": "The example documents evidence, study identity and analysis choices in an oncology registry.",
+  "context": "Synthetic proteomics evidence from Renal abundance missingness example.",
+  "cancer": "Renal cell carcinoma",
+  "modality": "Proteomics",
+  "type": "Method",
+  "origin": "Exploratory",
+  "state": "Published",
+  "synthetic": true,
+  "computed": true,
+  "predictionClaim": false,
+  "sources": [
+    {
+      "id": "assay-audit",
+      "repository": "Assay Audit",
+      "title": "Renal abundance missingness example",
+      "accession": "SYN-AA-16",
+      "version": "1.0",
+      "retrievedAt": "2026-12-01T10:00:00Z",
+      "studyId": "SYN-RENAL",
+      "relationship": "original",
+      "access": "synthetic",
+      "reuse": "Example data generated for CancerDex. The included fixture files may be reused.",
+      "assay": "Mass spectrometry",
+      "provenance": "Artificial values and identifiers created for the demonstration. No patient or laboratory data.",
+      "filesOrQuery": "Use the input CSV identified by SHA-256 on the finding record. Files contain artificial analysis units only.",
+      "overlapNotes": "Participant overlap is unknown unless records declare the same underlying study ID."
+    }
+  ],
+  "contributors": [
+    {
+      "id": "mateo-lin",
+      "name": "Mateo Lin",
+      "kind": "human",
+      "roles": [
+        "Analysis",
+        "Evidence curation"
+      ],
+      "conflicts": "Fictional contributor in the example registry."
+    }
+  ],
+  "methods": {
+    "summary": "Group the artificial unit contrasts by the named analysis settings and report the mean and interval.",
+    "selection": "The artificial example was selected to illustrate the registry workflow. Each group and contrast is labeled in the retained input.",
+    "workflow": "Download the Node.js workflow and the input artifact. Save the workflow as summarize-fixture.cjs and run node summarize-fixture.cjs INPUT.csv. Compare stdout to the result artifact.",
+    "environment": "Node.js 22 or later. Uses only the standard library."
+  },
+  "evidence": "The fixture preserves the precomputed contrasts under each rule so that the comparison can be checked directly.",
+  "uncertainty": "The dataset and result are illustrative. No biological or clinical inference is supported by this fixture.",
+  "priorWork": "The registry fixture does not establish a novelty claim. A scientific contribution would cite the relevant primary studies and systematic related-work searches here.",
+  "assertions": [
+    {
+      "id": "main-claim",
+      "statement": "The illustrative renal proteomics contrast depends on how absent peaks enter a summary."
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "cdx-016-assay-comparison-results.csv",
+      "role": "output",
+      "sha256": "52e4df224d5dc86f5ba6b8e891e39e0b9d4b9afb409231e9b0110e0ddf5e96a5",
+      "mediaType": "text/csv",
+      "sharing": "public",
+      "description": "Example Missingness settings and 95% t intervals."
+    },
+    {
+      "name": "cdx-016-assay-comparison-input.csv",
+      "role": "input",
+      "sha256": "5a9795d9ca443b56c2f6f6f60195caec802574b677cbc5765fa710c87533b575",
+      "mediaType": "text/csv",
+      "sharing": "public",
+      "description": "Five artificial contrast values per Missingness settings."
+    },
+    {
+      "name": "summarize-fixture.txt",
+      "role": "workflow",
+      "sha256": "c6f6e840257abab0bbefa507c6caafca5345570320e760baf8ea6e0d7d20eab2",
+      "mediaType": "text/plain",
+      "sharing": "public",
+      "description": "Node.js program for the example CSV. Save as summarize-fixture.cjs and pass the input CSV as the only argument."
+    }
+  ],
+  "targets": [],
+  "relationships": [],
+  "replicationRequested": false,
+  "figure": {
+    "style": "heatmap",
+    "title": "Missingness settings",
+    "caption": "Point estimates and 95% t intervals across five artificial units per group. All values are illustrative.",
+    "measurements": [
+      {
+        "label": "Complete",
+        "value": 0.39,
+        "lower": 0.213,
+        "upper": 0.567
+      },
+      {
+        "label": "Masked",
+        "value": 0.22,
+        "lower": -0.035,
+        "upper": 0.475
+      },
+      {
+        "label": "Strict",
+        "value": 0.18,
+        "lower": -0.134,
+        "upper": 0.494
+      }
+    ]
+  }
+}

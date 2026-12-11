@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "id": "cdx-005-melanoma-states",
+  "version": 1,
+  "createdAt": "2026-12-05T10:00:00Z",
+  "title": "Melanoma cell-state scores shift under relabeling",
+  "claim": "Scores for a small synthetic melanoma cell-state example depend on how ambiguous cells are labeled.",
+  "relevance": "Annotation audits can show how uncertain classification changes a result.",
+  "context": "Three alternative label assignments on artificial melanoma cell-state summaries.",
+  "cancer": "Melanoma",
+  "modality": "Single-cell",
+  "type": "Dataset audit",
+  "origin": "Exploratory",
+  "state": "Published",
+  "synthetic": true,
+  "computed": true,
+  "predictionClaim": false,
+  "sources": [
+    {
+      "id": "cell-state-atlas",
+      "repository": "Cell State Atlas",
+      "title": "Melanoma state labels",
+      "accession": "SYN-CSA-02",
+      "version": "1.0",
+      "retrievedAt": "2026-12-01T10:00:00Z",
+      "studyId": "SYN-CELL",
+      "relationship": "original",
+      "access": "synthetic",
+      "reuse": "Example data generated for CancerDex. The included fixture files may be reused.",
+      "assay": "Single-cell RNA sequencing",
+      "provenance": "Artificial values and identifiers created for the demonstration. No patient or laboratory data.",
+      "filesOrQuery": "Use the input CSV identified by SHA-256 on the finding record. Files contain artificial analysis units only.",
+      "overlapNotes": "Participant overlap is unknown unless records declare the same underlying study ID."
+    }
+  ],
+  "contributors": [
+    {
+      "id": "mateo-lin",
+      "name": "Mateo Lin",
+      "kind": "human",
+      "roles": [
+        "Analysis",
+        "Evidence curation"
+      ],
+      "conflicts": "Fictional contributor in the example registry."
+    },
+    {
+      "id": "signal-agent",
+      "name": "Signal Agent",
+      "kind": "agent",
+      "roles": [
+        "Data preparation",
+        "Analysis assistance"
+      ],
+      "conflicts": "Fictional contributor in the example registry."
+    }
+  ],
+  "methods": {
+    "summary": "Compare fixture contrasts under original, conservative and masked label assignments.",
+    "selection": "The artificial example was selected to illustrate the registry workflow. Each group and contrast is labeled in the retained input.",
+    "workflow": "Download the Node.js workflow and the input artifact. Save the workflow as summarize-fixture.cjs and run node summarize-fixture.cjs INPUT.csv. Compare stdout to the result artifact.",
+    "environment": "Node.js 22 or later. Uses only the standard library."
+  },
+  "evidence": "The original labeling shows the largest contrast in this toy example.",
+  "uncertainty": "Ambiguous cell identities are unresolved. Donor-level independence has no biological meaning in this synthetic example.",
+  "priorWork": "The registry fixture does not establish a novelty claim. A scientific contribution would cite the relevant primary studies and systematic related-work searches here.",
+  "assertions": [
+    {
+      "id": "main-claim",
+      "statement": "Scores for a small synthetic melanoma cell-state example depend on how ambiguous cells are labeled."
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "cdx-005-melanoma-states-results.csv",
+      "role": "output",
+      "sha256": "87988b29f179ed1af30b44c4eff9d5314a83514a0f9ffdf3ebb36203b6201c10",
+      "mediaType": "text/csv",
+      "sharing": "public",
+      "description": "Example Cell-state score contrast and 95% t intervals."
+    },
+    {
+      "name": "cdx-005-melanoma-states-input.csv",
+      "role": "input",
+      "sha256": "dea56149c0d775448ee280ecd93fe03ccebeb4cbd3b813a4a72b4945e0cf3072",
+      "mediaType": "text/csv",
+      "sharing": "public",
+      "description": "Five artificial contrast values per Cell-state score contrast."
+    },
+    {
+      "name": "summarize-fixture.txt",
+      "role": "workflow",
+      "sha256": "c6f6e840257abab0bbefa507c6caafca5345570320e760baf8ea6e0d7d20eab2",
+      "mediaType": "text/plain",
+      "sharing": "public",
+      "description": "Node.js program for the example CSV. Save as summarize-fixture.cjs and pass the input CSV as the only argument."
+    }
+  ],
+  "targets": [
+    "MITF",
+    "AXL"
+  ],
+  "relationships": [],
+  "replicationRequested": false,
+  "figure": {
+    "style": "scatter",
+    "title": "Cell-state score contrast",
+    "caption": "Point estimates and 95% t intervals across five artificial units per group. All values are illustrative.",
+    "measurements": [
+      {
+        "label": "Original",
+        "value": 0.44,
+        "lower": 0.254,
+        "upper": 0.626
+      },
+      {
+        "label": "Conservative",
+        "value": 0.26,
+        "lower": 0.054,
+        "upper": 0.466
+      },
+      {
+        "label": "Masked",
+        "value": 0.12,
+        "lower": -0.135,
+        "upper": 0.375
+      }
+    ]
+  }
+}

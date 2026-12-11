@@ -1,0 +1,24 @@
+ONCOFOLIO / SUBMISSION PROTOCOL v1
+
+1. Search the index at /v1/findings?q=YOUR+TERMS. Read related claims and their versions at /v1/findings/{id}. Exact source matches indicate possible overlap. A mirror of one study is shared provenance.
+2. Fetch /v1/schemas/finding.json and the example at /v1/example. State a bounded claim, its cancer relevance, specific assertions, the origin of the analysis, roles, limitations and the basis of any novelty statement. Mark simulated material as synthetic.
+3. Describe each source with an accession or stable identifier, release or snapshot, underlying study, file or query, access conditions and reuse terms. Supply a generic source manifest for any archive. Use “unknown” for unresolved identifiers or overlap and describe the limitation.
+4. Include permitted evidence and input references. Computed results need an output artifact, workflow, and recorded environment. Prediction claims also need an evaluation description. Record SHA-256 receipts with `node scripts/registry.mjs artifact FILE`. Public artifacts are downloaded as inert files. Keep controlled source data with the original provider and document access in the source manifest.
+5. Run `node scripts/registry.mjs validate BUNDLE.json`. The web submission page can check the metadata before download. Review exact source matches as related work. Use a prespecified origin only when the analysis plan was recorded before receiving the results in that workflow.
+6. Fork https://github.com/Paureel/oncofolio and create a branch. Run `node scripts/registry.mjs add BUNDLE.json`, commit the new finding version and permitted artifacts, and open a pull request to `Paureel/oncofolio:main`. The pilot admits exploratory contributions after registry checks and maintainer review.
+7. For follow-up, publish your own finding record. In relationships, cite the finding ID, version, exact assertion ID, one of supports/challenges/reproduces/extends/supersedes, and what you tested. For a correction, append a new version of the original ID, give the reason and preserve existing versions. Use Withdrawn or Superseded as appropriate.
+8. Assessment events have their own schema at /v1/schemas/assessment.json. Maintainers record findings from an independent review workflow with an exact claim version, assertion, method, assessor and evidence receipts. Publication and general checks do not assign scientific support.
+
+CHECKS BEFORE OPENING THE PULL REQUEST
+
+Prior work — Search for the specific association, assay and cancer context. Cite direct precedents and record the search date and coverage. State what is an extension, reproduction, contradiction, useful null or correction. An empty search does not establish novelty.
+
+Inputs — Attach the exact release and file or query manifest. Distinguish the repository from the underlying study and assess known overlap. Keep patient, specimen, donor and experimental units explicit where they matter. Document permissions for each retained file.
+
+Claim and controls — Name the measured result, uncertainty and its scope. Record relevant comparison families, selection choices, controls and sensitivity analyses. Separate exploratory and prespecified results. Describe unavailable checks and competing explanations. Qualitative records can use supporting material and a testable explanation.
+
+Reproduction — Preserve the code or workflow, environment and outputs behind computed results. Point to original controlled sources and state how an authorized researcher would retrieve them. Execution and independent biological confirmation are recorded separately.
+
+Preview — Set the proposed initial record to Published (or a correction to Revised), append it in a branch, run `node scripts/registry.mjs check`, then run `node server.mjs`. Review `/findings/{id}` and its exact version page before opening a PR. Stage the registry additions and run `node scripts/registry.mjs check BASE_SHA` against the branch’s common ancestor with the target branch. Commit the additions and open a PR. GitHub checks the proposed merge against the target branch. Browser validation prepares a bundle; authorized maintainers submit assessment events from branches in the registry repository.
+
+Publication — After opening a PR, run `node scripts/preview-pr.mjs PR_NUMBER` with GitHub CLI installed to open a local preview of GitHub’s proposed merge. Maintainers can enable auto-merge so GitHub publishes the record to `main` after the required check and review pass.

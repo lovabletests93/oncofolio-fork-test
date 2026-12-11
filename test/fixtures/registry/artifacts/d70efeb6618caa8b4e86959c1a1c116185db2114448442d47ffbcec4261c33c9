@@ -1,0 +1,16 @@
+group,unit,contrast
+Original,1,0.3000
+Original,2,0.3800
+Original,3,0.4600
+Original,4,0.5400
+Original,5,0.6200
+Narrow,1,-0.1500
+Narrow,2,-0.0300
+Narrow,3,0.0900
+Narrow,4,0.2100
+Narrow,5,0.3300
+Wide,1,0.0700
+Wide,2,0.1700
+Wide,3,0.2700
+Wide,4,0.3700
+Wide,5,0.4700

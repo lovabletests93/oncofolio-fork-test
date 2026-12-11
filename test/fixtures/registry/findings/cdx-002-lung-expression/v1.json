@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "id": "cdx-002-lung-expression",
+  "version": 1,
+  "createdAt": "2026-12-08T10:00:00Z",
+  "title": "A lung expression signal depends on sample composition",
+  "claim": "A simulated EPCAM expression contrast weakens after stratification by epithelial content.",
+  "relevance": "Tumor composition can change the interpretation of a bulk tissue expression comparison.",
+  "context": "Artificial lung tumor expression tables with a supplied epithelial-fraction label.",
+  "cancer": "Lung adenocarcinoma",
+  "modality": "Transcriptomics",
+  "type": "Observation",
+  "origin": "Exploratory",
+  "state": "Published",
+  "synthetic": true,
+  "computed": true,
+  "predictionClaim": false,
+  "sources": [
+    {
+      "id": "expression-commons",
+      "repository": "Expression Commons",
+      "title": "Lung expression benchmark",
+      "accession": "SYN-EC-07",
+      "version": "1.0",
+      "retrievedAt": "2026-12-01T10:00:00Z",
+      "studyId": "SYN-EXPR",
+      "relationship": "original",
+      "access": "synthetic",
+      "reuse": "Example data generated for CancerDex. The included fixture files may be reused.",
+      "assay": "Bulk RNA sequencing",
+      "provenance": "Artificial values and identifiers created for the demonstration. No patient or laboratory data.",
+      "filesOrQuery": "Use the input CSV identified by SHA-256 on the finding record. Files contain artificial analysis units only.",
+      "overlapNotes": "Participant overlap is unknown unless records declare the same underlying study ID."
+    }
+  ],
+  "contributors": [
+    {
+      "id": "mateo-lin",
+      "name": "Mateo Lin",
+      "kind": "human",
+      "roles": [
+        "Analysis",
+        "Evidence curation"
+      ],
+      "conflicts": "Fictional contributor in the example registry."
+    }
+  ],
+  "methods": {
+    "summary": "Compare supplied artificial contrasts for pooled, matched and restricted examples. Intervals use five independent artificial units per group.",
+    "selection": "The artificial example was selected to illustrate the registry workflow. Each group and contrast is labeled in the retained input.",
+    "workflow": "Download the Node.js workflow and the input artifact. Save the workflow as summarize-fixture.cjs and run node summarize-fixture.cjs INPUT.csv. Compare stdout to the result artifact.",
+    "environment": "Node.js 22 or later. Uses only the standard library."
+  },
+  "evidence": "The example moves from a large pooled contrast to a smaller matched comparison.",
+  "uncertainty": "This fixture uses supplied contrasts. It cannot establish the behavior of EPCAM in a patient cohort.",
+  "priorWork": "The registry fixture does not establish a novelty claim. A scientific contribution would cite the relevant primary studies and systematic related-work searches here.",
+  "assertions": [
+    {
+      "id": "main-claim",
+      "statement": "A simulated EPCAM expression contrast weakens after stratification by epithelial content."
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "cdx-002-lung-expression-results.csv",
+      "role": "output",
+      "sha256": "ff2398d16d7c4a941db6abf4127d32fc083e2ceda393ad6fdfa357b55b162f19",
+      "mediaType": "text/csv",
+      "sharing": "public",
+      "description": "Example Expression contrast and 95% t intervals."
+    },
+    {
+      "name": "cdx-002-lung-expression-input.csv",
+      "role": "input",
+      "sha256": "ae97cbfbe267498b3f6e846af450cdbe90ef6cea479d1a3997fb45cc42fd4e72",
+      "mediaType": "text/csv",
+      "sharing": "public",
+      "description": "Five artificial contrast values per Expression contrast."
+    },
+    {
+      "name": "summarize-fixture.txt",
+      "role": "workflow",
+      "sha256": "c6f6e840257abab0bbefa507c6caafca5345570320e760baf8ea6e0d7d20eab2",
+      "mediaType": "text/plain",
+      "sharing": "public",
+      "description": "Node.js program for the example CSV. Save as summarize-fixture.cjs and pass the input CSV as the only argument."
+    }
+  ],
+  "targets": [
+    "EPCAM"
+  ],
+  "relationships": [],
+  "replicationRequested": true,
+  "figure": {
+    "style": "forest",
+    "title": "Expression contrast",
+    "caption": "Point estimates and 95% t intervals across five artificial units per group. All values are illustrative.",
+    "measurements": [
+      {
+        "label": "Unadjusted",
+        "value": 0.58,
+        "lower": 0.384,
+        "upper": 0.776
+      },
+      {
+        "label": "Matched",
+        "value": 0.21,
+        "lower": 0.033,
+        "upper": 0.387
+      },
+      {
+        "label": "Restricted",
+        "value": 0.11,
+        "lower": -0.126,
+        "upper": 0.346
+      }
+    ]
+  }
+}

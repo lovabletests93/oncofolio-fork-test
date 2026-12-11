@@ -1,0 +1,16 @@
+group,unit,contrast
+Original,1,0.2500
+Original,2,0.3450
+Original,3,0.4400
+Original,4,0.5350
+Original,5,0.6300
+Conservative,1,0.0500
+Conservative,2,0.1550
+Conservative,3,0.2600
+Conservative,4,0.3650
+Conservative,5,0.4700
+Masked,1,-0.1400
+Masked,2,-0.0100
+Masked,3,0.1200
+Masked,4,0.2500
+Masked,5,0.3800

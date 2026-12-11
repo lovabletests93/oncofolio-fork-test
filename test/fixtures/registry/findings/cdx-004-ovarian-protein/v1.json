@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "cdx-004-ovarian-protein",
+  "version": 1,
+  "createdAt": "2026-12-06T10:00:00Z",
+  "title": "Protein abundance contrasts vary across assay batches",
+  "claim": "In an artificial ovarian abundance benchmark, a pooled abundance difference weakens in the batch-stratified audit.",
+  "relevance": "An assay-level null record can expose how batch pooling changes effect estimates.",
+  "context": "Illustrative mass-spectrometry contrasts with batch identifiers.",
+  "cancer": "Ovarian cancer",
+  "modality": "Proteomics",
+  "type": "Null result",
+  "origin": "Exploratory",
+  "state": "Published",
+  "synthetic": true,
+  "computed": true,
+  "predictionClaim": false,
+  "sources": [
+    {
+      "id": "open-proteome",
+      "repository": "Open Proteome Bench",
+      "title": "Ovarian abundance benchmark",
+      "accession": "SYN-OP-04",
+      "version": "1.0",
+      "retrievedAt": "2026-12-01T10:00:00Z",
+      "studyId": "SYN-OVARY",
+      "relationship": "original",
+      "access": "synthetic",
+      "reuse": "Example data generated for CancerDex. The included fixture files may be reused.",
+      "assay": "Mass spectrometry",
+      "provenance": "Artificial values and identifiers created for the demonstration. No patient or laboratory data.",
+      "filesOrQuery": "Use the input CSV identified by SHA-256 on the finding record. Files contain artificial analysis units only.",
+      "overlapNotes": "Participant overlap is unknown unless records declare the same underlying study ID."
+    }
+  ],
+  "contributors": [
+    {
+      "id": "iris-ren",
+      "name": "Iris Ren",
+      "kind": "human",
+      "roles": [
+        "Claim design",
+        "Analysis"
+      ],
+      "conflicts": "Fictional contributor in the example registry."
+    }
+  ],
+  "methods": {
+    "summary": "Group artificial measurements by analysis setting. Keep per-batch results alongside the pooled display.",
+    "selection": "The artificial example was selected to illustrate the registry workflow. Each group and contrast is labeled in the retained input.",
+    "workflow": "Download the Node.js workflow and the input artifact. Save the workflow as summarize-fixture.cjs and run node summarize-fixture.cjs INPUT.csv. Compare stdout to the result artifact.",
+    "environment": "Node.js 22 or later. Uses only the standard library."
+  },
+  "evidence": "Two batch-stratified intervals include zero. The result illustrates an uncertain null rather than a bound on a biological effect.",
+  "uncertainty": "Five artificial units per group provide only a demonstration of reporting a useful null.",
+  "priorWork": "The registry fixture does not establish a novelty claim. A scientific contribution would cite the relevant primary studies and systematic related-work searches here.",
+  "assertions": [
+    {
+      "id": "main-claim",
+      "statement": "In an artificial ovarian abundance benchmark, a pooled abundance difference weakens in the batch-stratified audit."
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "cdx-004-ovarian-protein-results.csv",
+      "role": "output",
+      "sha256": "6da1bf1ba34122585598c45369307c993bb6763924b6d09f44570f722f9b31be",
+      "mediaType": "text/csv",
+      "sharing": "public",
+      "description": "Example Batch-specific contrasts and 95% t intervals."
+    },
+    {
+      "name": "cdx-004-ovarian-protein-input.csv",
+      "role": "input",
+      "sha256": "824abbab95f82f805b18ce45c66a21d3e2c88ed2a8dec99415f9ed02e7b23c47",
+      "mediaType": "text/csv",
+      "sharing": "public",
+      "description": "Five artificial contrast values per Batch-specific contrasts."
+    },
+    {
+      "name": "summarize-fixture.txt",
+      "role": "workflow",
+      "sha256": "c6f6e840257abab0bbefa507c6caafca5345570320e760baf8ea6e0d7d20eab2",
+      "mediaType": "text/plain",
+      "sharing": "public",
+      "description": "Node.js program for the example CSV. Save as summarize-fixture.cjs and pass the input CSV as the only argument."
+    }
+  ],
+  "targets": [],
+  "relationships": [],
+  "replicationRequested": false,
+  "figure": {
+    "style": "heatmap",
+    "title": "Batch-specific contrasts",
+    "caption": "Point estimates and 95% t intervals across five artificial units per group. All values are illustrative.",
+    "measurements": [
+      {
+        "label": "Pooled",
+        "value": 0.37,
+        "lower": 0.174,
+        "upper": 0.566
+      },
+      {
+        "label": "Batch A",
+        "value": 0.04,
+        "lower": -0.215,
+        "upper": 0.295
+      },
+      {
+        "label": "Batch B",
+        "value": -0.03,
+        "lower": -0.324,
+        "upper": 0.264
+      }
+    ]
+  }
+}

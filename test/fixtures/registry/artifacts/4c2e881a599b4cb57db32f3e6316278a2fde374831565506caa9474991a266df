@@ -1,0 +1,16 @@
+group,unit,contrast
+Cell level,1,0.1800
+Cell level,2,0.2400
+Cell level,3,0.3000
+Cell level,4,0.3600
+Cell level,5,0.4200
+Donor level,1,-0.1700
+Donor level,2,-0.0600
+Donor level,3,0.0500
+Donor level,4,0.1600
+Donor level,5,0.2700
+Masked,1,-0.2700
+Masked,2,-0.1500
+Masked,3,-0.0300
+Masked,4,0.0900
+Masked,5,0.2100

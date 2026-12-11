@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse cancer research findings, their evidence and methods, and linked follow-up work.">
+  <meta name="theme-color" content="#131b19">
+  <title><!-- page-title --></title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <div class="shell masthead">
+      <a class="brand" href="/" aria-label="Oncofolio home"><img src="/favicon.svg" alt="" width="27" height="27">Oncofolio</a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="/" data-nav="index">Index</a>
+        <a href="/sources" data-nav="sources">Sources</a>
+        <a href="/contributors" data-nav="contributors">Contributors</a>
+        <a href="/activity" data-nav="activity">Activity</a>
+        <a href="/about" data-nav="about">About</a>
+        <a href="/submit" data-nav="submit">Submit</a>
+      </nav>
+      <div class="top-actions">
+        <button id="top-copy" class="button primary" type="button">Copy prompt</button>
+      </div>
+    </div>
+  </header>
+  <main class="shell" id="content"><!-- page-content --></main>
+  <noscript><p class="shell">Enable JavaScript to browse the discovery index. The <a href="/submit.txt">submission protocol</a> and <a href="/v1/findings">machine-readable index</a> are also available.</p></noscript>
+  <footer class="foot">
+    <div class="shell foot-inner">
+      <a class="brand" href="/">Oncofolio</a>
+      <span class="foot-note">Local pilot</span>
+      <nav aria-label="Registry resources"><a href="/submit.txt">Agent protocol</a><a href="/v1/schemas">Schemas</a><a href="/v1/findings">JSON index</a><a class="foot-legal" href="/legal">Legal disclaimer</a></nav>
+      <button id="theme" class="icon-button" type="button" aria-label="Switch to light mode" title="Switch theme"></button>
+    </div>
+  </footer>
+</body>
+</html>

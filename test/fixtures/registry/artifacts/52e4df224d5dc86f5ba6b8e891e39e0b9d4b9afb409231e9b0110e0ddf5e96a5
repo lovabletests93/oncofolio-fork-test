@@ -1,0 +1,4 @@
+group,estimate,lower_95,upper_95
+Complete,0.39,0.213,0.567
+Masked,0.22,-0.035,0.475
+Strict,0.18,-0.134,0.494

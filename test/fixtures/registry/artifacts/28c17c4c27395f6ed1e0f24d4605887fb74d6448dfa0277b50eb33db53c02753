@@ -1,0 +1,16 @@
+group,unit,contrast
+Small,1,0.1700
+Small,2,0.3200
+Small,3,0.4700
+Small,4,0.6200
+Small,5,0.7700
+Medium,1,0.1100
+Medium,2,0.2100
+Medium,3,0.3100
+Medium,4,0.4100
+Medium,5,0.5100
+Large,1,0.0900
+Large,2,0.1600
+Large,3,0.2300
+Large,4,0.3000
+Large,5,0.3700

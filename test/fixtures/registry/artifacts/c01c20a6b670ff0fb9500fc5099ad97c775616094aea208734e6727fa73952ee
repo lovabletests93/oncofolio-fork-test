@@ -1,0 +1,16 @@
+group,unit,contrast
+Mixed,1,0.1600
+Mixed,2,0.1950
+Mixed,3,0.2300
+Mixed,4,0.2650
+Mixed,5,0.3000
+Scanner A,1,-0.0300
+Scanner A,2,0.0200
+Scanner A,3,0.0700
+Scanner A,4,0.1200
+Scanner A,5,0.1700
+Scanner B,1,-0.1000
+Scanner B,2,-0.0400
+Scanner B,3,0.0200
+Scanner B,4,0.0800
+Scanner B,5,0.1400

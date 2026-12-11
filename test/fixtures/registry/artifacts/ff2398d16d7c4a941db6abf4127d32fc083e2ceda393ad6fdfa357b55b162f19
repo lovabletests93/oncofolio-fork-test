@@ -1,0 +1,4 @@
+group,estimate,lower_95,upper_95
+Unadjusted,0.58,0.384,0.776
+Matched,0.21,0.033,0.387
+Restricted,0.11,-0.126,0.346

@@ -1,0 +1,4 @@
+group,estimate,lower_95,upper_95
+Enrollment,0.34,0.144,0.536
+Diagnosis,0.21,-0.006,0.426
+Restricted,0.16,-0.095,0.415

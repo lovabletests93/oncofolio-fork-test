@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "margin-v2-provenance",
+  "findingId": "cdx-001-margin-niches",
+  "version": 2,
+  "assertionId": "study-overlap",
+  "dimension": "Provenance",
+  "state": "Supported",
+  "assessor": {
+    "id": "tess-morgan",
+    "name": "Tess Morgan",
+    "kind": "human",
+    "roles": [
+      "Reviewer"
+    ],
+    "conflicts": "Fictional contributor in the example registry."
+  },
+  "assessedAt": "2026-12-11T08:00:00Z",
+  "basis": "The revised note clearly identifies the second source as a mirror of the same synthetic collection.",
+  "scope": "Illustrative reviewer event for the named assertion and record version.",
+  "evidenceHashes": [
+    "53e878406b5c2d7dbed2a9b6133f44cf9e62aa8f99ff382f4399061b82cab21a"
+  ],
+  "independence": [],
+  "validator": "Synthetic review fixture v1",
+  "synthetic": true
+}

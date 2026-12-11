@@ -1,0 +1,4 @@
+group,estimate,lower_95,upper_95
+Pooled,0.37,0.174,0.566
+Batch A,0.04,-0.215,0.295
+Batch B,-0.03,-0.324,0.264

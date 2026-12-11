@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "cdx-006-organoid-notes",
+  "version": 1,
+  "createdAt": "2026-12-09T10:00:00Z",
+  "title": "A source manifest for pancreatic organoid field notes",
+  "claim": "A fictional laboratory supplement illustrates how uncertain morphology labels can be recorded alongside an image annotation.",
+  "relevance": "Locally curated sources can carry a testable qualitative hypothesis and preserve annotation provenance.",
+  "context": "Fictional morphology notes in three artificial observation categories, with no integrated dataset adapter.",
+  "cancer": "Pancreatic cancer",
+  "modality": "Microscopy",
+  "type": "Hypothesis",
+  "origin": "Exploratory",
+  "state": "Published",
+  "synthetic": true,
+  "computed": false,
+  "predictionClaim": false,
+  "sources": [
+    {
+      "id": "field-notes-supplement",
+      "repository": "Field Notes Supplement",
+      "title": "Pancreatic organoid field notes",
+      "accession": "SYN-FNS-01",
+      "version": "1.0",
+      "retrievedAt": "2026-12-01T10:00:00Z",
+      "studyId": "SYN-NOTES",
+      "relationship": "original",
+      "access": "synthetic",
+      "reuse": "Example data generated for CancerDex. The included fixture files may be reused.",
+      "assay": "Curated microscopy annotations",
+      "provenance": "Artificial values and identifiers created for the demonstration. No patient or laboratory data.",
+      "filesOrQuery": "Use the input CSV identified by SHA-256 on the finding record. Files contain artificial analysis units only.",
+      "overlapNotes": "Participant overlap is unknown unless records declare the same underlying study ID."
+    }
+  ],
+  "contributors": [
+    {
+      "id": "noa-patel",
+      "name": "Noa Patel",
+      "kind": "human",
+      "roles": [
+        "Method design",
+        "Data curation"
+      ],
+      "conflicts": "Fictional contributor in the example registry."
+    }
+  ],
+  "methods": {
+    "summary": "Review the retained text note and identify whether label changes could explain the proposed pattern.",
+    "selection": "The artificial example was selected to illustrate the registry workflow. Each group and contrast is labeled in the retained input."
+  },
+  "evidence": "The synthetic note describes differences between resolved and ambiguous annotations. A competing explanation is annotator disagreement.",
+  "uncertainty": "The labels and sources are synthetic. Annotator agreement remains unmeasured.",
+  "priorWork": "The registry fixture does not establish a novelty claim. A scientific contribution would cite the relevant primary studies and systematic related-work searches here.",
+  "assertions": [
+    {
+      "id": "main-claim",
+      "statement": "A fictional laboratory supplement illustrates how uncertain morphology labels can be recorded alongside an image annotation."
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "cdx-006-organoid-notes-notes.txt",
+      "role": "source",
+      "sha256": "913b0d89bc5db34a3f164400b5700e02ff859ad82c980ed75e963b625610d14e",
+      "mediaType": "text/plain",
+      "sharing": "public",
+      "description": "Illustrative evidence and interpretation notes."
+    }
+  ],
+  "targets": [],
+  "relationships": [],
+  "replicationRequested": true,
+  "figure": {
+    "style": "network",
+    "title": "Annotation relationship map",
+    "caption": "Schematic view of the synthetic evidence record."
+  }
+}

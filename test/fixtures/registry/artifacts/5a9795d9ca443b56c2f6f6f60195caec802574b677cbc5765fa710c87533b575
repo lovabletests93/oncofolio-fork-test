@@ -1,0 +1,16 @@
+group,unit,contrast
+Complete,1,0.2100
+Complete,2,0.3000
+Complete,3,0.3900
+Complete,4,0.4800
+Complete,5,0.5700
+Masked,1,-0.0400
+Masked,2,0.0900
+Masked,3,0.2200
+Masked,4,0.3500
+Masked,5,0.4800
+Strict,1,-0.1400
+Strict,2,0.0200
+Strict,3,0.1800
+Strict,4,0.3400
+Strict,5,0.5000

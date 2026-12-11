@@ -1,0 +1,710 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Oncofolio finding v1",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "version",
+    "createdAt",
+    "title",
+    "claim",
+    "relevance",
+    "context",
+    "cancer",
+    "modality",
+    "type",
+    "origin",
+    "state",
+    "synthetic",
+    "computed",
+    "predictionClaim",
+    "sources",
+    "contributors",
+    "methods",
+    "evidence",
+    "uncertainty",
+    "priorWork",
+    "assertions",
+    "artifacts"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,63}$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9999
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 150
+    },
+    "claim": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1100
+    },
+    "relevance": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1500
+    },
+    "context": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "cancer": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "modality": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "Observation",
+        "Hypothesis",
+        "Replication",
+        "Contradiction",
+        "Null result",
+        "Method",
+        "Dataset audit",
+        "Extension",
+        "Correction"
+      ]
+    },
+    "origin": {
+      "type": "string",
+      "enum": [
+        "Exploratory",
+        "Prespecified",
+        "Reproduction",
+        "Extension"
+      ]
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "Draft",
+        "Submitted",
+        "Published",
+        "Revised",
+        "Superseded",
+        "Withdrawn"
+      ]
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "computed": {
+      "type": "boolean"
+    },
+    "predictionClaim": {
+      "type": "boolean"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      },
+      "minItems": 1,
+      "maxItems": 12
+    },
+    "contributors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/contributor"
+      },
+      "minItems": 1,
+      "maxItems": 20
+    },
+    "methods": {
+      "$ref": "#/$defs/method"
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "uncertainty": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "priorWork": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 3500
+    },
+    "assertions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/assertion"
+      },
+      "minItems": 1,
+      "maxItems": 15
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/artifact"
+      },
+      "minItems": 0,
+      "maxItems": 20
+    },
+    "targets": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 60
+      },
+      "minItems": 0,
+      "maxItems": 25
+    },
+    "sourceReferences": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri",
+        "maxLength": 2000
+      },
+      "minItems": 0,
+      "maxItems": 20
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relationship"
+      },
+      "minItems": 0,
+      "maxItems": 20
+    },
+    "revisionNote": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "replicationRequested": {
+      "type": "boolean"
+    },
+    "figure": {
+      "$ref": "#/$defs/figure"
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,63}$"
+    },
+    "date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9999
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "maxLength": 2000
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "id",
+        "repository",
+        "title",
+        "accession",
+        "version",
+        "retrievedAt",
+        "studyId",
+        "relationship",
+        "access",
+        "reuse",
+        "assay",
+        "provenance",
+        "filesOrQuery"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{1,63}$"
+        },
+        "repository": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 220
+        },
+        "accession": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "retrievedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "studyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "relationship": {
+          "type": "string",
+          "enum": [
+            "original",
+            "mirror",
+            "unknown"
+          ]
+        },
+        "access": {
+          "type": "string",
+          "enum": [
+            "public",
+            "registration required",
+            "controlled",
+            "synthetic",
+            "other"
+          ]
+        },
+        "reuse": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "assay": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "provenance": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "filesOrQuery": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3000
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 2000
+        },
+        "termsUrl": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 2000
+        },
+        "doi": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "overlapNotes": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1500
+        },
+        "fileDigests": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "sha256"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          },
+          "minItems": 0,
+          "maxItems": 50
+        },
+        "processing": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "required": [
+        "name",
+        "sha256",
+        "mediaType",
+        "role",
+        "sharing",
+        "description"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": [
+            "text/plain",
+            "text/csv",
+            "application/json",
+            "application/pdf",
+            "image/png",
+            "image/jpeg",
+            "image/webp"
+          ]
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "input",
+            "output",
+            "figure",
+            "workflow",
+            "protocol",
+            "source",
+            "log"
+          ]
+        },
+        "sharing": {
+          "const": "public"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        }
+      }
+    },
+    "contributor": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "roles",
+        "conflicts"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{1,63}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "human",
+            "agent",
+            "organization"
+          ]
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "minItems": 1,
+          "maxItems": 10
+        },
+        "conflicts": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        }
+      }
+    },
+    "assertion": {
+      "type": "object",
+      "required": [
+        "id",
+        "statement"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{1,63}$"
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 900
+        }
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "required": [
+        "type",
+        "findingId",
+        "version",
+        "assertionId",
+        "note"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "supports",
+            "challenges",
+            "reproduces",
+            "extends",
+            "supersedes"
+          ]
+        },
+        "findingId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{1,63}$"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999
+        },
+        "assertionId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{1,63}$"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        }
+      }
+    },
+    "method": {
+      "type": "object",
+      "required": [
+        "summary",
+        "selection"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10000
+        },
+        "selection": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3500
+        },
+        "workflow": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3500
+        },
+        "environment": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1800
+        },
+        "evaluation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3500
+        }
+      }
+    },
+    "figure": {
+      "type": "object",
+      "required": [
+        "style",
+        "title",
+        "caption"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "style": {
+          "type": "string",
+          "enum": [
+            "spatial",
+            "scatter",
+            "forest",
+            "heatmap",
+            "bars",
+            "curve",
+            "network"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "caption": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 750
+        },
+        "measurements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "value",
+              "lower",
+              "upper"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              },
+              "value": {
+                "type": "number"
+              },
+              "lower": {
+                "type": "number"
+              },
+              "upper": {
+                "type": "number"
+              }
+            }
+          },
+          "minItems": 1,
+          "maxItems": 14
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "computed": {
+            "const": true
+          }
+        },
+        "required": [
+          "computed"
+        ]
+      },
+      "then": {
+        "properties": {
+          "methods": {
+            "required": [
+              "workflow",
+              "environment"
+            ]
+          },
+          "artifacts": {
+            "contains": {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "const": "output"
+                }
+              },
+              "required": [
+                "role"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "predictionClaim": {
+            "const": true
+          }
+        },
+        "required": [
+          "predictionClaim"
+        ]
+      },
+      "then": {
+        "properties": {
+          "methods": {
+            "required": [
+              "evaluation"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "version": {
+            "minimum": 2
+          }
+        },
+        "required": [
+          "version"
+        ]
+      },
+      "then": {
+        "required": [
+          "revisionNote"
+        ]
+      }
+    }
+  ]
+}

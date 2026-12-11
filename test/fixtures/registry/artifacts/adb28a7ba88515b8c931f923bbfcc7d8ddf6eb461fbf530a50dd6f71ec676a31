@@ -1,0 +1,16 @@
+group,unit,contrast
+Tumor border,1,0.3000
+Tumor border,2,0.3800
+Tumor border,3,0.4600
+Tumor border,4,0.5400
+Tumor border,5,0.6200
+Peritumoral,1,0.1000
+Peritumoral,2,0.1700
+Peritumoral,3,0.2400
+Peritumoral,4,0.3100
+Peritumoral,5,0.3800
+Distal stroma,1,-0.0300
+Distal stroma,2,0.0250
+Distal stroma,3,0.0800
+Distal stroma,4,0.1350
+Distal stroma,5,0.1900

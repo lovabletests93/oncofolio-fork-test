@@ -1,0 +1,16 @@
+group,unit,contrast
+Strict,1,0.1700
+Strict,2,0.2200
+Strict,3,0.2700
+Strict,4,0.3200
+Strict,5,0.3700
+With map,1,0.0000
+With map,2,0.0200
+With map,3,0.0400
+With map,4,0.0600
+With map,5,0.0800
+Ambiguous,1,-0.0300
+Ambiguous,2,0.0300
+Ambiguous,3,0.0900
+Ambiguous,4,0.1500
+Ambiguous,5,0.2100

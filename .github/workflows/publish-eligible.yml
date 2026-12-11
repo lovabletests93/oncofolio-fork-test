@@ -1,0 +1,64 @@
+name: Publish eligible submissions
+'on':
+  workflow_run:
+    workflows: ['Check registry']
+    types: [completed]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  inspect:
+    if: >-
+      (vars.ONCOFOLIO_AUTO_PUBLISH_MODE == 'observe' || vars.ONCOFOLIO_AUTO_PUBLISH_MODE == 'publish') &&
+      github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      eligible: ${{ steps.eligibility.outputs.eligible }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ONCOFOLIO_AUTO_PUBLISH_MODE: ${{ vars.ONCOFOLIO_AUTO_PUBLISH_MODE }}
+      ONCOFOLIO_AUTO_PUBLISH_ACTOR_IDS: ${{ vars.ONCOFOLIO_AUTO_PUBLISH_ACTOR_IDS }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+      - name: Evaluate the current proposal from trusted code
+        id: eligibility
+        run: node scripts/auto-publish.mjs inspect
+
+  publish:
+    needs: inspect
+    if: needs.inspect.outputs.eligible == 'true' && vars.ONCOFOLIO_AUTO_PUBLISH_MODE == 'publish'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    environment: oncofolio-publisher
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ONCOFOLIO_AUTO_PUBLISH_MODE: ${{ vars.ONCOFOLIO_AUTO_PUBLISH_MODE }}
+      ONCOFOLIO_AUTO_PUBLISH_ACTOR_IDS: ${{ vars.ONCOFOLIO_AUTO_PUBLISH_ACTOR_IDS }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+      - name: Obtain the Oncofolio-only installation token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
+        id: publisher
+        with:
+          client-id: ${{ vars.ONCOFOLIO_PUBLISH_APP_CLIENT_ID }}
+          private-key: ${{ secrets.ONCOFOLIO_PUBLISH_APP_PRIVATE_KEY }}
+          permission-contents: write
+      - name: Recheck and publish the exact eligible commit
+        env:
+          ONCOFOLIO_PUBLISH_TOKEN: ${{ steps.publisher.outputs.token }}
+        run: node scripts/auto-publish.mjs publish

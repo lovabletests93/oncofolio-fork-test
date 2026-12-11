@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "id": "cdx-009-lung-stratified",
+  "version": 1,
+  "createdAt": "2026-12-10T10:00:00Z",
+  "title": "An alternate cell-fraction split narrows the lung expression contrast",
+  "claim": "A second set of synthetic groupings shows how a cut point changes the matched EPCAM contrast.",
+  "relevance": "The example documents evidence, study identity and analysis choices in an oncology registry.",
+  "context": "Synthetic transcriptomics evidence from Lung expression benchmark.",
+  "cancer": "Lung adenocarcinoma",
+  "modality": "Transcriptomics",
+  "type": "Extension",
+  "origin": "Extension",
+  "state": "Published",
+  "synthetic": true,
+  "computed": true,
+  "predictionClaim": false,
+  "sources": [
+    {
+      "id": "expression-commons",
+      "repository": "Expression Commons",
+      "title": "Lung expression benchmark",
+      "accession": "SYN-EC-07",
+      "version": "1.0",
+      "retrievedAt": "2026-12-01T10:00:00Z",
+      "studyId": "SYN-EXPR",
+      "relationship": "original",
+      "access": "synthetic",
+      "reuse": "Example data generated for CancerDex. The included fixture files may be reused.",
+      "assay": "Bulk RNA sequencing",
+      "provenance": "Artificial values and identifiers created for the demonstration. No patient or laboratory data.",
+      "filesOrQuery": "Use the input CSV identified by SHA-256 on the finding record. Files contain artificial analysis units only.",
+      "overlapNotes": "Participant overlap is unknown unless records declare the same underlying study ID."
+    }
+  ],
+  "contributors": [
+    {
+      "id": "tess-morgan",
+      "name": "Tess Morgan",
+      "kind": "human",
+      "roles": [
+        "Reproduction",
+        "Review"
+      ],
+      "conflicts": "Fictional contributor in the example registry."
+    }
+  ],
+  "methods": {
+    "summary": "Group the artificial unit contrasts by the named analysis settings and report the mean and interval.",
+    "selection": "The artificial example was selected to illustrate the registry workflow. Each group and contrast is labeled in the retained input.",
+    "workflow": "Download the Node.js workflow and the input artifact. Save the workflow as summarize-fixture.cjs and run node summarize-fixture.cjs INPUT.csv. Compare stdout to the result artifact.",
+    "environment": "Node.js 22 or later. Uses only the standard library."
+  },
+  "evidence": "A different grouping of the same simulated source gives smaller estimates. The example records shared study identity.",
+  "uncertainty": "The dataset and result are illustrative. No biological or clinical inference is supported by this fixture.",
+  "priorWork": "The registry fixture does not establish a novelty claim. A scientific contribution would cite the relevant primary studies and systematic related-work searches here.",
+  "assertions": [
+    {
+      "id": "main-claim",
+      "statement": "A second set of synthetic groupings shows how a cut point changes the matched EPCAM contrast."
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "cdx-009-lung-stratified-results.csv",
+      "role": "output",
+      "sha256": "3eadf53bcd770de27fdb465d5b3cd29ed434d6dc322cdbd2ac08997663d4ff98",
+      "mediaType": "text/csv",
+      "sharing": "public",
+      "description": "Example Alternate strata and 95% t intervals."
+    },
+    {
+      "name": "cdx-009-lung-stratified-input.csv",
+      "role": "input",
+      "sha256": "1d73deda9154f701a885e6f20538e483aa7cc69b497fa8178ba2b372bd92c636",
+      "mediaType": "text/csv",
+      "sharing": "public",
+      "description": "Five artificial contrast values per Alternate strata."
+    },
+    {
+      "name": "summarize-fixture.txt",
+      "role": "workflow",
+      "sha256": "c6f6e840257abab0bbefa507c6caafca5345570320e760baf8ea6e0d7d20eab2",
+      "mediaType": "text/plain",
+      "sharing": "public",
+      "description": "Node.js program for the example CSV. Save as summarize-fixture.cjs and pass the input CSV as the only argument."
+    }
+  ],
+  "targets": [
+    "EPCAM"
+  ],
+  "relationships": [
+    {
+      "type": "extends",
+      "findingId": "cdx-002-lung-expression",
+      "version": 1,
+      "assertionId": "main-claim",
+      "note": "Checks sensitivity to the stratification rule using the same artificial source."
+    }
+  ],
+  "replicationRequested": false,
+  "figure": {
+    "style": "forest",
+    "title": "Alternate strata",
+    "caption": "Point estimates and 95% t intervals across five artificial units per group. All values are illustrative.",
+    "measurements": [
+      {
+        "label": "Reference",
+        "value": 0.21,
+        "lower": 0.033,
+        "upper": 0.387
+      },
+      {
+        "label": "Median split",
+        "value": 0.14,
+        "lower": -0.076,
+        "upper": 0.356
+      },
+      {
+        "label": "Tertiles",
+        "value": 0.09,
+        "lower": -0.165,
+        "upper": 0.345
+      }
+    ]
+  }
+}

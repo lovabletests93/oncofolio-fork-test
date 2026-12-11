@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "id": "cdx-003-scanner-shift",
+  "version": 1,
+  "createdAt": "2026-12-07T10:00:00Z",
+  "title": "Scanner-held-out evaluation changes slide model performance",
+  "claim": "Artificial scanner-group comparisons separate a mixed-scanner estimate from a held-out estimate.",
+  "relevance": "Measurement pipelines can create distribution shifts in imaging benchmarks.",
+  "context": "Artificial slide-level outcome contrasts for three evaluation groupings.",
+  "cancer": "Breast cancer",
+  "modality": "Imaging",
+  "type": "Method",
+  "origin": "Prespecified",
+  "state": "Published",
+  "synthetic": true,
+  "computed": true,
+  "predictionClaim": false,
+  "sources": [
+    {
+      "id": "patch-archive",
+      "repository": "Patch Archive",
+      "title": "Breast slide scanner benchmark",
+      "accession": "SYN-PA-12",
+      "version": "1.0",
+      "retrievedAt": "2026-12-01T10:00:00Z",
+      "studyId": "SYN-SLIDE",
+      "relationship": "original",
+      "access": "synthetic",
+      "reuse": "Example data generated for CancerDex. The included fixture files may be reused.",
+      "assay": "Digital histopathology",
+      "provenance": "Artificial values and identifiers created for the demonstration. No patient or laboratory data.",
+      "filesOrQuery": "Use the input CSV identified by SHA-256 on the finding record. Files contain artificial analysis units only.",
+      "overlapNotes": "Participant overlap is unknown unless records declare the same underlying study ID."
+    }
+  ],
+  "contributors": [
+    {
+      "id": "noa-patel",
+      "name": "Noa Patel",
+      "kind": "human",
+      "roles": [
+        "Method design",
+        "Data curation"
+      ],
+      "conflicts": "Fictional contributor in the example registry."
+    },
+    {
+      "id": "signal-agent",
+      "name": "Signal Agent",
+      "kind": "agent",
+      "roles": [
+        "Data preparation",
+        "Analysis assistance"
+      ],
+      "conflicts": "Fictional contributor in the example registry."
+    }
+  ],
+  "methods": {
+    "summary": "Summarize precomputed toy deltas from a scanner split. Multiple patches from a slide would be grouped before evaluating any real prediction.",
+    "selection": "The artificial example was selected to illustrate the registry workflow. Each group and contrast is labeled in the retained input.",
+    "workflow": "Download the Node.js workflow and the input artifact. Save the workflow as summarize-fixture.cjs and run node summarize-fixture.cjs INPUT.csv. Compare stdout to the result artifact.",
+    "environment": "Node.js 22 or later. Uses only the standard library."
+  },
+  "evidence": "The retained comparison illustrates why scanner membership belongs in the evaluation manifest.",
+  "uncertainty": "No image classifier was trained. The deltas are artificial and have no diagnostic interpretation.",
+  "priorWork": "The registry fixture does not establish a novelty claim. A scientific contribution would cite the relevant primary studies and systematic related-work searches here.",
+  "assertions": [
+    {
+      "id": "main-claim",
+      "statement": "Artificial scanner-group comparisons separate a mixed-scanner estimate from a held-out estimate."
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "cdx-003-scanner-shift-results.csv",
+      "role": "output",
+      "sha256": "1b0c07c40fabe0070584ab98084cd51d0f6b569a3926b49ec4b9aea5b834536c",
+      "mediaType": "text/csv",
+      "sharing": "public",
+      "description": "Example Relative score change and 95% t intervals."
+    },
+    {
+      "name": "cdx-003-scanner-shift-input.csv",
+      "role": "input",
+      "sha256": "c01c20a6b670ff0fb9500fc5099ad97c775616094aea208734e6727fa73952ee",
+      "mediaType": "text/csv",
+      "sharing": "public",
+      "description": "Five artificial contrast values per Relative score change."
+    },
+    {
+      "name": "summarize-fixture.txt",
+      "role": "workflow",
+      "sha256": "c6f6e840257abab0bbefa507c6caafca5345570320e760baf8ea6e0d7d20eab2",
+      "mediaType": "text/plain",
+      "sharing": "public",
+      "description": "Node.js program for the example CSV. Save as summarize-fixture.cjs and pass the input CSV as the only argument."
+    }
+  ],
+  "targets": [],
+  "relationships": [],
+  "replicationRequested": false,
+  "figure": {
+    "style": "bars",
+    "title": "Relative score change",
+    "caption": "Point estimates and 95% t intervals across five artificial units per group. All values are illustrative.",
+    "measurements": [
+      {
+        "label": "Mixed",
+        "value": 0.23,
+        "lower": 0.161,
+        "upper": 0.299
+      },
+      {
+        "label": "Scanner A",
+        "value": 0.07,
+        "lower": -0.028,
+        "upper": 0.168
+      },
+      {
+        "label": "Scanner B",
+        "value": 0.02,
+        "lower": -0.098,
+        "upper": 0.138
+      }
+    ]
+  }
+}

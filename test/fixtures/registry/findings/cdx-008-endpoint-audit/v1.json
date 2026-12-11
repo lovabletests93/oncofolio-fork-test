@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "cdx-008-endpoint-audit",
+  "version": 1,
+  "createdAt": "2026-12-04T10:00:00Z",
+  "title": "Follow-up dates disagree across endpoint tables",
+  "claim": "A fictional endpoint audit records how divergent time origins can change summary follow-up measurements.",
+  "relevance": "Outcome analysis depends on a traceable definition of enrollment, diagnosis, event and censoring dates.",
+  "context": "Artificial endpoint mappings for a multi-cohort outcome export.",
+  "cancer": "Pan-cancer",
+  "modality": "Clinical",
+  "type": "Dataset audit",
+  "origin": "Exploratory",
+  "state": "Published",
+  "synthetic": true,
+  "computed": false,
+  "predictionClaim": false,
+  "sources": [
+    {
+      "id": "outcomes-workbench",
+      "repository": "Outcomes Workbench",
+      "title": "Pan-cancer outcome endpoint audit",
+      "accession": "SYN-OW-09",
+      "version": "1.0",
+      "retrievedAt": "2026-12-01T10:00:00Z",
+      "studyId": "SYN-OUTCOME",
+      "relationship": "original",
+      "access": "synthetic",
+      "reuse": "Example data generated for CancerDex. The included fixture files may be reused.",
+      "assay": "Tabular outcome data",
+      "provenance": "Artificial values and identifiers created for the demonstration. No patient or laboratory data.",
+      "filesOrQuery": "Use the input CSV identified by SHA-256 on the finding record. Files contain artificial analysis units only.",
+      "overlapNotes": "Participant overlap is unknown unless records declare the same underlying study ID."
+    }
+  ],
+  "contributors": [
+    {
+      "id": "tess-morgan",
+      "name": "Tess Morgan",
+      "kind": "human",
+      "roles": [
+        "Reproduction",
+        "Review"
+      ],
+      "conflicts": "Fictional contributor in the example registry."
+    }
+  ],
+  "methods": {
+    "summary": "Compare the documented endpoint definitions and inspect the retained example note. Record the alternative mapping for later review.",
+    "selection": "The artificial example was selected to illustrate the registry workflow. Each group and contrast is labeled in the retained input."
+  },
+  "evidence": "The example distinguishes enrollment-based and diagnosis-based definitions and preserves both as source metadata.",
+  "uncertainty": "No patient-level source data or survival estimates are used.",
+  "priorWork": "The registry fixture does not establish a novelty claim. A scientific contribution would cite the relevant primary studies and systematic related-work searches here.",
+  "assertions": [
+    {
+      "id": "main-claim",
+      "statement": "A fictional endpoint audit records how divergent time origins can change summary follow-up measurements."
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "cdx-008-endpoint-audit-notes.txt",
+      "role": "source",
+      "sha256": "57fff044baa0afa6af8a9435242209d2f1bca0140abe26b33c8ad72bacd8e695",
+      "mediaType": "text/plain",
+      "sharing": "public",
+      "description": "Illustrative evidence and interpretation notes."
+    }
+  ],
+  "targets": [],
+  "relationships": [],
+  "replicationRequested": false,
+  "figure": {
+    "style": "bars",
+    "title": "Endpoint provenance",
+    "caption": "Schematic view of the synthetic evidence record."
+  }
+}

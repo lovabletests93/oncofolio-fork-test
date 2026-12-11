@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "margin-v1-replay",
+  "findingId": "cdx-001-margin-niches",
+  "version": 1,
+  "assertionId": "main-claim",
+  "dimension": "Computational reproduction",
+  "state": "Reproduced",
+  "assessor": {
+    "id": "tess-morgan",
+    "name": "Tess Morgan",
+    "kind": "human",
+    "roles": [
+      "Reviewer"
+    ],
+    "conflicts": "Fictional contributor in the example registry."
+  },
+  "assessedAt": "2026-12-09T16:00:00Z",
+  "basis": "The example demonstrates a separate analyst reproducing the provided fixture summary.",
+  "scope": "Illustrative reviewer event for the named assertion and record version.",
+  "evidenceHashes": [
+    "53e878406b5c2d7dbed2a9b6133f44cf9e62aa8f99ff382f4399061b82cab21a"
+  ],
+  "independence": [
+    "analyst"
+  ],
+  "validator": "Synthetic review fixture v1",
+  "synthetic": true
+}

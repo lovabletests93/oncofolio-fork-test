@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "id": "cdx-015-followup-censoring",
+  "version": 1,
+  "createdAt": "2026-12-10T10:00:00Z",
+  "title": "Changing the follow-up origin changes a synthetic summary",
+  "claim": "The same artificial records yield different follow-up contrasts under enrollment and diagnosis origins.",
+  "relevance": "The example documents evidence, study identity and analysis choices in an oncology registry.",
+  "context": "Synthetic clinical evidence from Pan-cancer outcome endpoint audit.",
+  "cancer": "Pan-cancer",
+  "modality": "Clinical",
+  "type": "Extension",
+  "origin": "Extension",
+  "state": "Published",
+  "synthetic": true,
+  "computed": true,
+  "predictionClaim": false,
+  "sources": [
+    {
+      "id": "outcomes-workbench",
+      "repository": "Outcomes Workbench",
+      "title": "Pan-cancer outcome endpoint audit",
+      "accession": "SYN-OW-09",
+      "version": "1.0",
+      "retrievedAt": "2026-12-01T10:00:00Z",
+      "studyId": "SYN-OUTCOME",
+      "relationship": "original",
+      "access": "synthetic",
+      "reuse": "Example data generated for CancerDex. The included fixture files may be reused.",
+      "assay": "Tabular outcome data",
+      "provenance": "Artificial values and identifiers created for the demonstration. No patient or laboratory data.",
+      "filesOrQuery": "Use the input CSV identified by SHA-256 on the finding record. Files contain artificial analysis units only.",
+      "overlapNotes": "Participant overlap is unknown unless records declare the same underlying study ID."
+    }
+  ],
+  "contributors": [
+    {
+      "id": "iris-ren",
+      "name": "Iris Ren",
+      "kind": "human",
+      "roles": [
+        "Claim design",
+        "Analysis"
+      ],
+      "conflicts": "Fictional contributor in the example registry."
+    }
+  ],
+  "methods": {
+    "summary": "Group the artificial unit contrasts by the named analysis settings and report the mean and interval.",
+    "selection": "The artificial example was selected to illustrate the registry workflow. Each group and contrast is labeled in the retained input.",
+    "workflow": "Download the Node.js workflow and the input artifact. Save the workflow as summarize-fixture.cjs and run node summarize-fixture.cjs INPUT.csv. Compare stdout to the result artifact.",
+    "environment": "Node.js 22 or later. Uses only the standard library."
+  },
+  "evidence": "The difference comes from the example endpoint definitions. Clinical outcomes are absent from this fixture.",
+  "uncertainty": "The dataset and result are illustrative. No biological or clinical inference is supported by this fixture.",
+  "priorWork": "The registry fixture does not establish a novelty claim. A scientific contribution would cite the relevant primary studies and systematic related-work searches here.",
+  "assertions": [
+    {
+      "id": "main-claim",
+      "statement": "The same artificial records yield different follow-up contrasts under enrollment and diagnosis origins."
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "cdx-015-followup-censoring-results.csv",
+      "role": "output",
+      "sha256": "8f9b5d6205a1129513f259258cc62030323c996b01c9b43c1fce1bc73a44c7f8",
+      "mediaType": "text/csv",
+      "sharing": "public",
+      "description": "Example Endpoint sensitivity and 95% t intervals."
+    },
+    {
+      "name": "cdx-015-followup-censoring-input.csv",
+      "role": "input",
+      "sha256": "3f93a8411faf757509873180af6695690303ca5b336c567954608fe085b140b3",
+      "mediaType": "text/csv",
+      "sharing": "public",
+      "description": "Five artificial contrast values per Endpoint sensitivity."
+    },
+    {
+      "name": "summarize-fixture.txt",
+      "role": "workflow",
+      "sha256": "c6f6e840257abab0bbefa507c6caafca5345570320e760baf8ea6e0d7d20eab2",
+      "mediaType": "text/plain",
+      "sharing": "public",
+      "description": "Node.js program for the example CSV. Save as summarize-fixture.cjs and pass the input CSV as the only argument."
+    }
+  ],
+  "targets": [],
+  "relationships": [
+    {
+      "type": "extends",
+      "findingId": "cdx-008-endpoint-audit",
+      "version": 1,
+      "assertionId": "main-claim",
+      "note": "Quantifies the effect of alternate synthetic time-origin mappings."
+    }
+  ],
+  "replicationRequested": false,
+  "figure": {
+    "style": "curve",
+    "title": "Endpoint sensitivity",
+    "caption": "Point estimates and 95% t intervals across five artificial units per group. All values are illustrative.",
+    "measurements": [
+      {
+        "label": "Enrollment",
+        "value": 0.34,
+        "lower": 0.144,
+        "upper": 0.536
+      },
+      {
+        "label": "Diagnosis",
+        "value": 0.21,
+        "lower": -0.006,
+        "upper": 0.426
+      },
+      {
+        "label": "Restricted",
+        "value": 0.16,
+        "lower": -0.095,
+        "upper": 0.415
+      }
+    ]
+  }
+}

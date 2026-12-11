@@ -1,0 +1,4 @@
+group,estimate,lower_95,upper_95
+Original,0.46,0.303,0.617
+Narrow,0.09,-0.146,0.326
+Wide,0.27,0.074,0.466

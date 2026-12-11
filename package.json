@@ -1,0 +1,13 @@
+{
+  "name": "oncofolio",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node scripts/registry.mjs check",
+    "test": "node --test"
+  }
+}

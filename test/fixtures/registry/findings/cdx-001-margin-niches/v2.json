@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "id": "cdx-001-margin-niches",
+  "version": 2,
+  "createdAt": "2026-12-11T07:00:00Z",
+  "title": "Immune neighborhoods at the colorectal tumor margin",
+  "claim": "In a simulated colorectal atlas, tumor-border tiles show a higher local density of CD8-marked cells than interior tiles.",
+  "relevance": "Spatial comparisons illustrate how a tissue-level claim can retain its biological unit, tissue region, and source identity.",
+  "context": "Five artificial tissue sections per region. The units are section-level contrasts between border and interior tiles. Distances and marker labels are simulated.",
+  "cancer": "Colorectal cancer",
+  "modality": "Spatial",
+  "type": "Observation",
+  "origin": "Exploratory",
+  "state": "Revised",
+  "synthetic": true,
+  "computed": true,
+  "predictionClaim": false,
+  "sources": [
+    {
+      "id": "margin-atlas",
+      "repository": "Margin Atlas",
+      "title": "Colorectal tumor-margin atlas",
+      "accession": "SYN-MA-01",
+      "version": "1.0",
+      "retrievedAt": "2026-12-01T10:00:00Z",
+      "studyId": "SYN-MARGIN",
+      "relationship": "original",
+      "access": "synthetic",
+      "reuse": "Example data generated for CancerDex. The included fixture files may be reused.",
+      "assay": "Spatial transcriptomics",
+      "provenance": "Artificial values and identifiers created for the demonstration. No patient or laboratory data.",
+      "filesOrQuery": "Use the input CSV identified by SHA-256 on the finding record. Files contain artificial analysis units only.",
+      "overlapNotes": "Participant overlap is unknown unless records declare the same underlying study ID."
+    },
+    {
+      "id": "margin-atlas-mirror",
+      "repository": "Open Slide Supplement",
+      "title": "Rehosted tumor-margin atlas",
+      "accession": "SYN-MA-MIRROR",
+      "version": "1.0",
+      "retrievedAt": "2026-12-01T10:00:00Z",
+      "studyId": "SYN-MARGIN",
+      "relationship": "mirror",
+      "access": "synthetic",
+      "reuse": "Example data generated for CancerDex. The included fixture files may be reused.",
+      "assay": "Spatial transcriptomics",
+      "provenance": "Artificial values and identifiers created for the demonstration. No patient or laboratory data.",
+      "filesOrQuery": "Use the input CSV identified by SHA-256 on the finding record. Files contain artificial analysis units only.",
+      "overlapNotes": "This source represents a rehost of the same fictional study. Its materials are shared with the original."
+    }
+  ],
+  "contributors": [
+    {
+      "id": "iris-ren",
+      "name": "Iris Ren",
+      "kind": "human",
+      "roles": [
+        "Claim design",
+        "Analysis"
+      ],
+      "conflicts": "Fictional contributor in the example registry."
+    },
+    {
+      "id": "signal-agent",
+      "name": "Signal Agent",
+      "kind": "agent",
+      "roles": [
+        "Data preparation",
+        "Analysis assistance"
+      ],
+      "conflicts": "Fictional contributor in the example registry."
+    }
+  ],
+  "methods": {
+    "summary": "Summarize artificial region contrasts at the section level. Report the mean and t interval for each of the three named regions.",
+    "selection": "The artificial example was selected to illustrate the registry workflow. Each group and contrast is labeled in the retained input.",
+    "workflow": "Download the Node.js workflow and the input artifact. Save the workflow as summarize-fixture.cjs and run node summarize-fixture.cjs INPUT.csv. Compare stdout to the result artifact.",
+    "environment": "Node.js 22 or later. Uses only the standard library."
+  },
+  "evidence": "The synthetic border contrast is positive. The distal comparison is closer to zero. A rehosted supplement carries the same underlying study identifier as the original atlas.",
+  "uncertainty": "Illustrative intervals describe artificial section-to-section variation. The linked v1 challenge shows that changing the margin width can attenuate the example result. Independent biological evidence remains unassessed.",
+  "priorWork": "The registry fixture does not establish a novelty claim. A scientific contribution would cite the relevant primary studies and systematic related-work searches here.",
+  "assertions": [
+    {
+      "id": "main-claim",
+      "statement": "The border-region contrast is positive in the synthetic inputs."
+    },
+    {
+      "id": "study-overlap",
+      "statement": "The archive and its supplementary mirror represent one underlying study."
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "cdx-001-margin-niches-results.csv",
+      "role": "output",
+      "sha256": "53e878406b5c2d7dbed2a9b6133f44cf9e62aa8f99ff382f4399061b82cab21a",
+      "mediaType": "text/csv",
+      "sharing": "public",
+      "description": "Example CD8 density contrast and 95% t intervals."
+    },
+    {
+      "name": "cdx-001-margin-niches-input.csv",
+      "role": "input",
+      "sha256": "adb28a7ba88515b8c931f923bbfcc7d8ddf6eb461fbf530a50dd6f71ec676a31",
+      "mediaType": "text/csv",
+      "sharing": "public",
+      "description": "Five artificial contrast values per CD8 density contrast."
+    },
+    {
+      "name": "summarize-fixture.txt",
+      "role": "workflow",
+      "sha256": "c6f6e840257abab0bbefa507c6caafca5345570320e760baf8ea6e0d7d20eab2",
+      "mediaType": "text/plain",
+      "sharing": "public",
+      "description": "Node.js program for the example CSV. Save as summarize-fixture.cjs and pass the input CSV as the only argument."
+    }
+  ],
+  "targets": [
+    "CD8A",
+    "CXCL13"
+  ],
+  "relationships": [],
+  "replicationRequested": true,
+  "figure": {
+    "style": "spatial",
+    "title": "CD8 density contrast",
+    "caption": "Point estimates and 95% t intervals across five artificial units per group. All values are illustrative.",
+    "measurements": [
+      {
+        "label": "Tumor border",
+        "value": 0.46,
+        "lower": 0.303,
+        "upper": 0.617
+      },
+      {
+        "label": "Peritumoral",
+        "value": 0.24,
+        "lower": 0.103,
+        "upper": 0.377
+      },
+      {
+        "label": "Distal stroma",
+        "value": 0.08,
+        "lower": -0.028,
+        "upper": 0.188
+      }
+    ]
+  },
+  "revisionNote": "Clarifies that the second source rehosts the same study and expands the stated boundary-definition limitation."
+}

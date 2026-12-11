@@ -1,0 +1,4 @@
+group,estimate,lower_95,upper_95
+Mixed,0.23,0.161,0.299
+Scanner A,0.07,-0.028,0.168
+Scanner B,0.02,-0.098,0.138

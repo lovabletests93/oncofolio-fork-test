@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "id": "cdx-011-glioma-cohort",
+  "version": 1,
+  "createdAt": "2026-12-02T10:00:00Z",
+  "title": "Reference-build choices change a glioma transcript key join",
+  "claim": "A toy crosswalk drops artificial transcript identifiers when version suffixes are interpreted inconsistently.",
+  "relevance": "The example documents evidence, study identity and analysis choices in an oncology registry.",
+  "context": "Synthetic transcriptomics evidence from Glioma transcript crosswalk.",
+  "cancer": "Glioma",
+  "modality": "Transcriptomics",
+  "type": "Dataset audit",
+  "origin": "Exploratory",
+  "state": "Published",
+  "synthetic": true,
+  "computed": true,
+  "predictionClaim": false,
+  "sources": [
+    {
+      "id": "reference-crosswalk",
+      "repository": "Archive Crosswalk",
+      "title": "Glioma transcript crosswalk",
+      "accession": "SYN-AC-11",
+      "version": "1.0",
+      "retrievedAt": "2026-12-01T10:00:00Z",
+      "studyId": "SYN-CROSSWALK",
+      "relationship": "original",
+      "access": "synthetic",
+      "reuse": "Example data generated for CancerDex. The included fixture files may be reused.",
+      "assay": "Identifier mapping",
+      "provenance": "Artificial values and identifiers created for the demonstration. No patient or laboratory data.",
+      "filesOrQuery": "Use the input CSV identified by SHA-256 on the finding record. Files contain artificial analysis units only.",
+      "overlapNotes": "Participant overlap is unknown unless records declare the same underlying study ID."
+    }
+  ],
+  "contributors": [
+    {
+      "id": "noa-patel",
+      "name": "Noa Patel",
+      "kind": "human",
+      "roles": [
+        "Method design",
+        "Data curation"
+      ],
+      "conflicts": "Fictional contributor in the example registry."
+    }
+  ],
+  "methods": {
+    "summary": "Group the artificial unit contrasts by the named analysis settings and report the mean and interval.",
+    "selection": "The artificial example was selected to illustrate the registry workflow. Each group and contrast is labeled in the retained input.",
+    "workflow": "Download the Node.js workflow and the input artifact. Save the workflow as summarize-fixture.cjs and run node summarize-fixture.cjs INPUT.csv. Compare stdout to the result artifact.",
+    "environment": "Node.js 22 or later. Uses only the standard library."
+  },
+  "evidence": "The artificial tables document examples where explicit ID mappings recover a join and where mappings remain ambiguous.",
+  "uncertainty": "The dataset and result are illustrative. No biological or clinical inference is supported by this fixture.",
+  "priorWork": "The registry fixture does not establish a novelty claim. A scientific contribution would cite the relevant primary studies and systematic related-work searches here.",
+  "assertions": [
+    {
+      "id": "main-claim",
+      "statement": "A toy crosswalk drops artificial transcript identifiers when version suffixes are interpreted inconsistently."
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "cdx-011-glioma-cohort-results.csv",
+      "role": "output",
+      "sha256": "dae3b485d948d60f68cc3979e5903b41c91194f8b9a441f6ae10ef6552776981",
+      "mediaType": "text/csv",
+      "sharing": "public",
+      "description": "Example Key match contrast and 95% t intervals."
+    },
+    {
+      "name": "cdx-011-glioma-cohort-input.csv",
+      "role": "input",
+      "sha256": "b69ef768284defcbf173a78f618a94bb8d5ae26c4406646784f2bb4d9f142065",
+      "mediaType": "text/csv",
+      "sharing": "public",
+      "description": "Five artificial contrast values per Key match contrast."
+    },
+    {
+      "name": "summarize-fixture.txt",
+      "role": "workflow",
+      "sha256": "c6f6e840257abab0bbefa507c6caafca5345570320e760baf8ea6e0d7d20eab2",
+      "mediaType": "text/plain",
+      "sharing": "public",
+      "description": "Node.js program for the example CSV. Save as summarize-fixture.cjs and pass the input CSV as the only argument."
+    }
+  ],
+  "targets": [
+    "IDH1"
+  ],
+  "relationships": [],
+  "replicationRequested": false,
+  "figure": {
+    "style": "bars",
+    "title": "Key match contrast",
+    "caption": "Point estimates and 95% t intervals across five artificial units per group. All values are illustrative.",
+    "measurements": [
+      {
+        "label": "Strict",
+        "value": 0.27,
+        "lower": 0.172,
+        "upper": 0.368
+      },
+      {
+        "label": "With map",
+        "value": 0.04,
+        "lower": 0.001,
+        "upper": 0.079
+      },
+      {
+        "label": "Ambiguous",
+        "value": 0.09,
+        "lower": -0.028,
+        "upper": 0.208
+      }
+    ]
+  }
+}

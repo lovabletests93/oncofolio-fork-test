@@ -1,0 +1,4 @@
+group,estimate,lower_95,upper_95
+Original,0.44,0.254,0.626
+Conservative,0.26,0.054,0.466
+Masked,0.12,-0.135,0.375

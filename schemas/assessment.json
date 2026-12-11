@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Oncofolio assessment v1",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "findingId",
+    "version",
+    "assertionId",
+    "dimension",
+    "state",
+    "assessor",
+    "assessedAt",
+    "basis",
+    "scope",
+    "evidenceHashes",
+    "independence",
+    "validator",
+    "synthetic"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,63}$"
+    },
+    "findingId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,63}$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9999
+    },
+    "assertionId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,63}$"
+    },
+    "dimension": {
+      "type": "string",
+      "enum": [
+        "Provenance",
+        "Computational reproduction",
+        "Methodological review",
+        "Independent evidence",
+        "Orthogonal support",
+        "Experimental support",
+        "Prior work"
+      ]
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "Not assessed",
+        "Supported",
+        "Mixed",
+        "Challenged",
+        "Not applicable",
+        "Reproduced",
+        "Failed",
+        "Unavailable",
+        "Not attempted"
+      ]
+    },
+    "assessor": {
+      "$ref": "#/$defs/contributor"
+    },
+    "assessedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "basis": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 3500
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "evidenceHashes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      },
+      "minItems": 0,
+      "maxItems": 25
+    },
+    "independence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "analyst",
+          "dataset",
+          "method",
+          "experimental system"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 4
+    },
+    "validator": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 140
+    },
+    "synthetic": {
+      "type": "boolean"
+    }
+  },
+  "$defs": {
+    "contributor": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "roles",
+        "conflicts"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{1,63}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "human",
+            "agent",
+            "organization"
+          ]
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "minItems": 1,
+          "maxItems": 10
+        },
+        "conflicts": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        }
+      }
+    }
+  }
+}

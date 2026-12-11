@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "your-finding-id",
+  "version": 1,
+  "createdAt": "2026-12-09T10:00:00Z",
+  "title": "A source manifest for pancreatic organoid field notes",
+  "claim": "A fictional laboratory supplement illustrates how uncertain morphology labels can be recorded alongside an image annotation.",
+  "relevance": "Locally curated sources can carry a testable qualitative hypothesis and preserve annotation provenance.",
+  "context": "Fictional morphology notes in three artificial observation categories, with no integrated dataset adapter.",
+  "cancer": "Pancreatic cancer",
+  "modality": "Microscopy",
+  "type": "Hypothesis",
+  "origin": "Exploratory",
+  "state": "Draft",
+  "synthetic": true,
+  "computed": false,
+  "predictionClaim": false,
+  "sources": [
+    {
+      "id": "example-field-notes",
+      "repository": "Example field notes",
+      "title": "Pancreatic organoid field notes",
+      "accession": "EXAMPLE-NOTES-01",
+      "version": "1.0",
+      "retrievedAt": "2026-12-01T10:00:00Z",
+      "studyId": "EXAMPLE-STUDY-01",
+      "relationship": "original",
+      "access": "synthetic",
+      "reuse": "Synthetic example material may be shared.",
+      "assay": "Curated microscopy annotations",
+      "provenance": "Artificial values and identifiers created for the demonstration. No patient or laboratory data.",
+      "filesOrQuery": "Example text annotations included in the finding description.",
+      "overlapNotes": "Participant overlap is unknown unless records declare the same underlying study ID."
+    }
+  ],
+  "contributors": [
+    {
+      "id": "noa-patel",
+      "name": "Noa Patel",
+      "kind": "human",
+      "roles": [
+        "Method design",
+        "Data curation"
+      ],
+      "conflicts": "Fictional contributor in the example registry."
+    }
+  ],
+  "methods": {
+    "summary": "Read the example annotations and compare their stated label criteria.",
+    "selection": "The synthetic notes were selected to demonstrate how to describe a qualitative source."
+  },
+  "evidence": "The synthetic annotations distinguish resolved and ambiguous cases. Annotator disagreement is a competing explanation.",
+  "uncertainty": "The labels and sources are synthetic. Annotator agreement remains unmeasured.",
+  "priorWork": "The registry fixture does not establish a novelty claim. A scientific contribution would cite the relevant primary studies and systematic related-work searches here.",
+  "assertions": [
+    {
+      "id": "main-claim",
+      "statement": "A fictional laboratory supplement illustrates how uncertain morphology labels can be recorded alongside an image annotation."
+    }
+  ],
+  "artifacts": [],
+  "targets": [],
+  "relationships": [],
+  "replicationRequested": false,
+  "figure": {
+    "style": "network",
+    "title": "Annotation relationship map",
+    "caption": "Schematic view of the synthetic evidence record."
+  }
+}

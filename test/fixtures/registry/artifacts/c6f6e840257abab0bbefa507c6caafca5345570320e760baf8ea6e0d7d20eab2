@@ -1,0 +1,17 @@
+const fs = require("node:fs");
+const input = fs.readFileSync(process.argv[2], "utf8").trim().split("\n").slice(1);
+const groups = new Map();
+for (const row of input) {
+  const [label, , contrast] = row.split(",");
+  if (!groups.has(label)) groups.set(label, []);
+  groups.get(label).push(Number(contrast));
+}
+console.log("group,estimate,lower_95,upper_95");
+for (const [label, values] of groups) {
+  const n = values.length;
+  if (n !== 5) throw Error("Expected five artificial units per group.");
+  const mean = values.reduce((sum, value) => sum + value, 0) / n;
+  const variance = values.reduce((sum, value) => sum + (value - mean) ** 2, 0) / (n - 1);
+  const half = 2.776 * Math.sqrt(variance / n);
+  console.log([label, mean, mean - half, mean + half].map(value => typeof value === "number" ? Number(value.toFixed(3)) : value).join(","));
+}

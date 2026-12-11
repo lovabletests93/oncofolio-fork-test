@@ -1,0 +1,4 @@
+group,estimate,lower_95,upper_95
+Small,0.47,0.176,0.764
+Medium,0.31,0.114,0.506
+Large,0.23,0.093,0.367

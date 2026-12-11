@@ -1,0 +1,16 @@
+group,unit,contrast
+Enrollment,1,0.1400
+Enrollment,2,0.2400
+Enrollment,3,0.3400
+Enrollment,4,0.4400
+Enrollment,5,0.5400
+Diagnosis,1,-0.0100
+Diagnosis,2,0.1000
+Diagnosis,3,0.2100
+Diagnosis,4,0.3200
+Diagnosis,5,0.4300
+Restricted,1,-0.1000
+Restricted,2,0.0300
+Restricted,3,0.1600
+Restricted,4,0.2900
+Restricted,5,0.4200
